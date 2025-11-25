@@ -31,15 +31,18 @@ logging.error('And non-ASCII stuff, too, like Øresund and Malmö')
 #реклама
 reklama = '✔️@JannaDark13✔️\n\n➡️ Запишем в Визовый Центр Польши(Любой тип визы)\n\n📌Виза в Испанию, Францию, Венгрию, Грецию, Болгарию, Италию'
 #версия
-Version = '2.9'
+Version = '2.9.1'
 
 DB_FILE = 'car_data.txt'
 
-new_users_count = 2095
+new_users_count = 2215
 
-#токен
+#продакт_токен
 bot = telebot.TeleBot('5951301125:AAGwRkwLrz2VT8_itNzTsCHx9anc6BT2Q7I')
+
+#тест_токен
 #bot = telebot.TeleBot('6238383563:AAE1NSEGa19_Sz8usDSh8O93zd8Irv5vhDA')
+
 #источники
 url = 'https://www.cnbc.com/quotes/EUR='
 url_usd = 'https://www.cnbc.com/quotes/EUR='
@@ -69,6 +72,9 @@ url22 = 'https://mon.declarant.by/zone/benyakoni'
 url23 = 'https://mon.declarant.by/zone/kamennii-log'
 url24 = 'https://mon.declarant.by/zone/grigorovschina'
 url25 = 'https://mon.declarant.by/zone/kozlovichi'
+url26 = 'https://mon.declarant.by/zone/bruzgi'
+url27 = 'https://mon.declarant.by/zone/berestovitsa'
+
 
 
 def process_car_number(message):
@@ -329,7 +335,7 @@ def cancel_tracking(message):
 #тех_поддержка
 @bot.message_handler(commands=['responseforsupport_k01f3adjiopsdfhuo235980123jvbehiu'])
 def response(message):
-    bot.send_message(message.chat.id, f'<b>напиши id</b>', parse_mode='html') 
+    bot.send_message(message.chat.id, f'<b>id пользователя</b>', parse_mode='html') 
     bot.register_next_step_handler(message, callback=response1)
 
 def response1(message):
@@ -341,7 +347,7 @@ def response1(message):
 def response2(message):
     response = message.text
     chat_id_to_forward = id
-    bot.send_message(chat_id_to_forward, f"<b>Поступил ответ по вашему вопросу:\n\n{response}</b>", parse_mode='html') 
+    bot.send_message(chat_id_to_forward, f"Спасибо за обращение в техническую поддержку! По вашему вопросу поступил ответ:\n<b>{response}</b>\n\nЕсли желаете ответить на это сообщение, выберите: «Другое...» → «Свяжитесь с нами»", parse_mode='html') 
     bot.send_message(message.chat.id, f"<b>Отправил✔️</b>", parse_mode='html') 
 
 
@@ -2898,9 +2904,9 @@ def website2(message):
                 bot.send_message(message.chat.id, f'<b>❗️РЕКЛАМА❗️</b>\n\n{reklama}', parse_mode='html')
         elif message.text == 'Выезд из РБ 🇧🇾 ➡ 🇵🇱/🇱🇹/🇱🇻':
             markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-            #Berestovitsa = types.KeyboardButton('❌Берестовица🇵🇱❌')
+            Berestovitsa = types.KeyboardButton('Берестовица🇵🇱')
             Benyakoni = types.KeyboardButton('Бенякони🇱🇹')
-            #Bruzgi =types.KeyboardButton('❌Брузги🇵🇱❌')
+            Bruzgi =types.KeyboardButton('Брузги🇵🇱')
             #Privalka =types.KeyboardButton('❌Привалка🇱🇹❌')
             Brestmost =types.KeyboardButton('Брест🇵🇱')
             Kozlovichi =types.KeyboardButton('Козловичи🇵🇱')
@@ -2908,7 +2914,7 @@ def website2(message):
             #Kotlovka =types.KeyboardButton('❌Котловка🇱🇹❌')
             Urbany =types.KeyboardButton('Григоровщина🇱🇻')
             nazad = types.KeyboardButton('На главную ↩')
-            markup.add(Brestmost, Kozlovichi, Benyakoni, Kamenny, Urbany, nazad)
+            markup.add(Bruzgi, Berestovitsa, Brestmost, Kozlovichi, Benyakoni, Kamenny, Urbany, nazad)
             bot.send_message(message.chat.id, f'<b>Выбери Пункт Пропуска 🇵🇱/🇱🇹/🇱🇻 </b>', parse_mode='html', reply_markup=markup)
             a = random.randint(0, 12)
             if a == 1:
@@ -3042,24 +3048,96 @@ def website2(message):
             #markup.add(exchrates, borderqueue, visainfo, weather, poddzerhkaproekta)
             #bot.send_photo(message.chat.id, photo=(url10), reply_markup=markup)
             bot.send_message(message.chat.id, '<b>❌Данный пункт пропуска закрыт❌</b>', parse_mode='html')
-        elif message.text == '❌Берестовица🇵🇱❌':
-            #markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-            #borderqueue = types.KeyboardButton('Граница 🇪🇺')
-            #weather =types.KeyboardButton('Погода☁️')
-            #poddzerhkaproekta = types.KeyboardButton('Другое...')
-            #exchrates = types.KeyboardButton('Курсы💱')
-            #visainfo = types.KeyboardButton('Визы🌍')
-            #markup.add(exchrates, borderqueue, visainfo, weather, poddzerhkaproekta)
-            bot.send_message(message.chat.id, '<b>❌Данный пункт пропуска закрыт❌</b>', parse_mode='html', reply_markup=markup)
-        elif message.text == '❌Брузги🇵🇱❌':
-            #markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-            #borderqueue = types.KeyboardButton('Граница 🇪🇺')
-            #weather =types.KeyboardButton('Погода☁️')
-            #poddzerhkaproekta = types.KeyboardButton('Другое...')
-            #exchrates = types.KeyboardButton('Курсы💱')
-            #visainfo = types.KeyboardButton('Визы🌍')
-            #markup.add(exchrates, borderqueue, visainfo, weather, poddzerhkaproekta)
-            bot.send_message(message.chat.id, '<b>❌Данный пункт пропуска закрыт❌</b>', parse_mode='html', reply_markup=markup)
+        elif message.text == 'Берестовица🇵🇱':
+            try:
+                wait_message = bot.send_message(message.chat.id, f'<b>Ожидайте, пожалуйста🕒</b>', parse_mode='html')
+                html_text = requests.get(url8).text
+                soup = BeautifulSoup(html_text, 'lxml')
+                Berescars = soup.select_one('th:-soup-contains("Берестовица") + td').text.strip()
+                BeresBigCars = soup.select_one('th:-soup-contains("Берестовица") + td + td').text.strip()
+                #ad = soup.find('div', class_="checkpoints-table-res")
+                #tr1= ad.find('table', id="checkpointsTable").text
+                chrome_options = Options()
+                chrome_options.add_argument("--headless")
+                chrome_options.add_argument("--disable-gpu")
+                chrome_options.add_argument("--no-sandbox")
+                driver = webdriver.Chrome(options=chrome_options)
+                driver.get(url27)
+                driver.refresh()
+                time.sleep(1) 
+                element1 = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, '/html/body/app-root/div/div/app-zone-detail/div/app-customs-card/div/app-vehicles-table/app-zone-statistics/div/div')))
+                digit1 = element1.text
+                select_xpath = '/html/body/app-root/div/div/app-zone-detail/div/app-customs-card/div/app-vehicles-table/div[1]/div[1]/select'  # Замените на актуальный XPath
+                select_element = driver.find_element(By.XPATH, select_xpath)
+                select = Select(select_element)
+                select.select_by_value('car')
+                time.sleep(1)  
+                element = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, '/html/body/app-root/div/div/app-zone-detail/div/app-customs-card/div/app-vehicles-table/app-zone-statistics/div/div')))
+                digit = element.text
+                bot.delete_message(message.chat.id, wait_message.message_id)
+                markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+                borderqueue = types.KeyboardButton('Граница 🇪🇺')
+                weather =types.KeyboardButton('Погода☁️')
+                poddzerhkaproekta = types.KeyboardButton('Другое...')
+                exchrates = types.KeyboardButton('Курсы💱')
+                visainfo = types.KeyboardButton('Визы🌍')
+                markup.add(exchrates, borderqueue, visainfo, weather, poddzerhkaproekta)
+                bot.send_message(message.chat.id, f'<b>Сейчас на Берестовице🇵🇱:\n\n{Berescars}🚗:\n{digit}\n\n{BeresBigCars}🚚:\n{digit1}</b>', parse_mode='html', reply_markup=markup)
+            except:
+                markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+                borderqueue = types.KeyboardButton('Граница 🇪🇺')
+                weather =types.KeyboardButton('Погода☁️')
+                poddzerhkaproekta = types.KeyboardButton('Другое...')
+                exchrates = types.KeyboardButton('Курсы💱')
+                visainfo = types.KeyboardButton('Визы🌍')
+                markup.add(exchrates, borderqueue, visainfo, weather, poddzerhkaproekta)
+                bot.send_message(message.chat.id, "❌<b>К сожалению, произошла ошибка.</b>\n\nПожалуйста, сообщите в техническую поддержку, чтобы мы могли решить проблему.\n\nНажмите <b>«Другое...» → «Свяжитесь с нами»</b> для связи с нами.\n\nСпасибо за понимание! 🙏", reply_markup=markup, parse_mode="html")
+                print(f"Ошибка: {e}")  # Для логирования ошибки в консоли
+        elif message.text == 'Брузги🇵🇱':
+            try:
+                wait_message = bot.send_message(message.chat.id, f'<b>Ожидайте, пожалуйста🕒</b>', parse_mode='html')
+                html_text = requests.get(url8).text
+                soup = BeautifulSoup(html_text, 'lxml')
+                Bruzgicars = soup.select_one('th:-soup-contains("Брузги") + td').text.strip()
+                BruzgiBigCars = soup.select_one('th:-soup-contains("Брузги") + td + td').text.strip()
+                #ad = soup.find('div', class_="checkpoints-table-res")
+                #tr1= ad.find('table', id="checkpointsTable").text
+                chrome_options = Options()
+                chrome_options.add_argument("--headless")
+                chrome_options.add_argument("--disable-gpu")
+                chrome_options.add_argument("--no-sandbox")
+                driver = webdriver.Chrome(options=chrome_options)
+                driver.get(url26)
+                driver.refresh()
+                time.sleep(1) 
+                element1 = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, '/html/body/app-root/div/div/app-zone-detail/div/app-customs-card/div/app-vehicles-table/app-zone-statistics/div/div')))
+                digit1 = element1.text
+                select_xpath = '/html/body/app-root/div/div/app-zone-detail/div/app-customs-card/div/app-vehicles-table/div[1]/div[1]/select'  # Замените на актуальный XPath
+                select_element = driver.find_element(By.XPATH, select_xpath)
+                select = Select(select_element)
+                select.select_by_value('car')
+                time.sleep(1)  
+                element = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.XPATH, '/html/body/app-root/div/div/app-zone-detail/div/app-customs-card/div/app-vehicles-table/app-zone-statistics/div/div')))
+                digit = element.text
+                bot.delete_message(message.chat.id, wait_message.message_id)
+                markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+                borderqueue = types.KeyboardButton('Граница 🇪🇺')
+                weather =types.KeyboardButton('Погода☁️')
+                poddzerhkaproekta = types.KeyboardButton('Другое...')
+                exchrates = types.KeyboardButton('Курсы💱')
+                visainfo = types.KeyboardButton('Визы🌍')
+                markup.add(exchrates, borderqueue, visainfo, weather, poddzerhkaproekta)
+                bot.send_message(message.chat.id, f'<b>Сейчас на Брузгах🇵🇱:\n\n{Bruzgicars}🚗:\n{digit}</b>', parse_mode='html', reply_markup=markup)
+            except:
+                markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+                borderqueue = types.KeyboardButton('Граница 🇪🇺')
+                weather =types.KeyboardButton('Погода☁️')
+                poddzerhkaproekta = types.KeyboardButton('Другое...')
+                exchrates = types.KeyboardButton('Курсы💱')
+                visainfo = types.KeyboardButton('Визы🌍')
+                markup.add(exchrates, borderqueue, visainfo, weather, poddzerhkaproekta)
+                bot.send_message(message.chat.id, "❌<b>К сожалению, произошла ошибка.</b>\n\nПожалуйста, сообщите в техническую поддержку, чтобы мы могли решить проблему.\n\nНажмите <b>«Другое...» → «Свяжитесь с нами»</b> для связи с нами.\n\nСпасибо за понимание! 🙏", reply_markup=markup, parse_mode="html")
+                print(f"Ошибка: {e}")  # Для логирования ошибки в консоли
         elif message.text == 'Брест🇵🇱':
             try:
                 wait_message = bot.send_message(message.chat.id, f'<b>Ожидайте, пожалуйста🕒</b>', parse_mode='html')
@@ -3705,11 +3783,11 @@ def website2(message):
             markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
             social = types.KeyboardButton('Социальные сети👥')
             adversting =types.KeyboardButton('Сотрудничество⚡')
-            support = types.KeyboardButton('Поддержка проекта💸')
+            support = types.KeyboardButton('Поддержать Minty💸')
             techsupport = types.KeyboardButton('Свяжитесь с нами💬')
             nazad = types.KeyboardButton('На главную ↩')
             markup.add(social, adversting, support, techsupport, nazad)
-            bot.send_message(message.chat.id, '<b>Выбери нужную категорию😉</b>', parse_mode='html', reply_markup=markup)
+            bot.send_message(message.chat.id, '<b>Выберите нужную категорию</b>', parse_mode='html', reply_markup=markup)
         elif message.text == 'Социальные сети👥':
             markup = types.InlineKeyboardMarkup()
             markup.add(types.InlineKeyboardButton('Instagram', url='https://www.instagram.com/minty_news/', reply_markup=markup))
@@ -3732,7 +3810,7 @@ def website2(message):
             visainfo = types.KeyboardButton('Визы🌍')
             markup1.add(exchrates, borderqueue, visainfo, weather, poddzerhkaproekta)
             bot.send_message(message.chat.id, '<b>По вопросам Сотрудничества/Рекламы писать сюда:\nmintybot@yandex.by\n\nИли писать в тех.поддержку: "Другое..." - "Свяжитесь с нами💬"</b>', parse_mode='html', reply_markup=markup1)
-        elif message.text == 'Поддержка проекта💸':
+        elif message.text == 'Поддержать Minty💸':
             markup1 = types.ReplyKeyboardMarkup(resize_keyboard=True)
             borderqueue = types.KeyboardButton('Граница 🇪🇺')
             weather =types.KeyboardButton('Погода☁️')
@@ -3740,12 +3818,12 @@ def website2(message):
             exchrates = types.KeyboardButton('Курсы💱')
             visainfo = types.KeyboardButton('Визы🌍')
             markup1.add(exchrates, borderqueue, visainfo, weather, poddzerhkaproekta)
-            bot.send_message(message.chat.id, '<b>Если у вас есть желание и возможность поддержать Minty, то вы можете сделать это через ЕРИП, выберите:\n\nБанковские, Финансовые услуги - Банки, НКФО - БНБ-Банк - Пополнение карты\n\nРеквизиты: <code>3001919330003903/6622</code></b>', parse_mode='html', reply_markup=markup1)
+            bot.send_message(message.chat.id, '<b>Если у вас есть желание и возможность поддержать Minty, то вы можете сделать это через ЕРИП, выберите:\n\nБанковские, Финансовые услуги - Банки, НКФО - БНБ-Банк - Пополнение карты\nРеквизиты: <code>3001919330003903/6622</code>\n\nСпасибо за поддержку!</b>', parse_mode='html', reply_markup=markup1)
         elif message.text == 'Свяжитесь с нами💬':
             markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
             nazad = types.KeyboardButton('На главную ↩')
             markup.add(nazad)
-            bot.send_message(message.chat.id, '<b>Опишите пожалуйста ваш вопрос или проблему детально. Ожидание ответа составляет до 2 дней. Если ответ не поступил - повторите ваш запрос.\n\nЕсли выбрали связь с поддержкой случайно, нажмите - "На главную ↩"</b>', parse_mode='html', reply_markup=markup)
+            bot.send_message(message.chat.id, '<b>Вы обращаетесь в техническую поддержку Телеграм-бота Minty.\n\n<i>Если выбрали связь с поддержкой случайно, нажмите - "На главную ↩"</i>\n\nОжидание ответа составляет до 2 дней. Если ответ не поступил - повторите ваш запрос.\n\n</b>', parse_mode='html', reply_markup=markup)
             bot.register_next_step_handler(message, callback=tech_support)
         elif message.text == 'НайсПрайс🏷️':
             markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
@@ -3778,7 +3856,7 @@ def website2(message):
             markup1 = types.InlineKeyboardMarkup()
             markup1.add(types.InlineKeyboardButton('Греция🇬🇷', url='https://by-gr-services.gvcworld.eu/', reply_markup=markup1))
             markup1.add(types.InlineKeyboardButton('Польша🇵🇱', url='https://visa.vfsglobal.com/blr/ru/pol/login', reply_markup=markup1))
-            markup1.add(types.InlineKeyboardButton('Италия🇮🇹', url='https://it.tlscontact.com/by/msq/index.php', reply_markup=markup1))
+            markup1.add(types.InlineKeyboardButton('Италия🇮🇹', url='https://visas-it.tlscontact.com/ru-ru/country/by', reply_markup=markup1))
             markup1.add(types.InlineKeyboardButton('Испания🇪🇸', url='https://belarus.blsspainglobal.com/Global/account/login', reply_markup=markup1))
             markup1.add(types.InlineKeyboardButton('Венгрия🇭🇺', url='https://visa.vfsglobal.com/blr/ru/hun/login', reply_markup=markup1))
             markup1.add(types.InlineKeyboardButton('Германия🇩🇪', url='https://service2.diplo.de/rktermin/extern/choose_realmList.do?locationCode=mins&request_locale=ru', reply_markup=markup1))
