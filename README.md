@@ -35,4 +35,3 @@ Minty is an all-in-one Python Telegram bot built with `pyTelegramBotAPI` to help
 ├── static/              # Bot assets (e.g., AnimatedSticker.tgs)
 ├── Visadocs/            # Visa document checklists
 └── Visaforms/           # Visa application PDFs
-```[cite: 4]
