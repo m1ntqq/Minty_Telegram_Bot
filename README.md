@@ -22,7 +22,7 @@ Minty is an all-in-one Python Telegram bot built with `pyTelegramBotAPI` to help
 * **Language:** Python 3
 * **Bot Framework:** `pyTelegramBotAPI` (`telebot`)
 * **Scraping & Automation:** `requests`, `BeautifulSoup4`, `lxml`, `Selenium` (headless Chrome)
-* **Concurrency & Observability:** `threading`, standard `logging`[cite: 4]
+* **Concurrency & Observability:** `threading`, standard `logging`
 
 ## Project Structure
 
