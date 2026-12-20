@@ -1,6 +1,6 @@
 # Minty — Telegram Bot for Border Monitoring, FX Rates & Visa Info
 
-Minty is an all-in-one Python Telegram bot built with `pyTelegramBotAPI` to help travelers and drivers in Belarus track border queues, compare bank exchange rates, check weather, and access visa checklists and forms[cite: 3, 4].
+Minty is an all-in-one Python Telegram bot built with `pyTelegramBotAPI` to help travelers and drivers in Belarus track border queues, compare bank exchange rates, check weather, and access visa checklists and forms.
 
 ## Key Features
 
