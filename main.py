@@ -28,20 +28,15 @@ logging.info('So should this')
 logging.warning('And this, too')
 logging.error('And non-ASCII stuff, too, like Øresund and Malmö')
 
-#реклама
-reklama = '✔️@JannaDark13✔️\n\n➡️ Запишем в Визовый Центр Польши(Любой тип визы)\n\n📌Виза в Испанию, Францию, Венгрию, Грецию, Болгарию, Италию'
-#версия
 Version = '2.9.1'
 
 DB_FILE = 'car_data.txt'
 
 new_users_count = 2215
 
-#продакт_токен
-bot = telebot.TeleBot('5951301125:AAGwRkwLrz2VT8_itNzTsCHx9anc6BT2Q7I')
+#tg_token
+bot = telebot.TeleBot('...')
 
-#тест_токен
-#bot = telebot.TeleBot('6238383563:AAE1NSEGa19_Sz8usDSh8O93zd8Irv5vhDA')
 
 #источники
 url = 'https://www.cnbc.com/quotes/EUR='
